@@ -44,11 +44,29 @@ function beaming(ctx){
 }
 function half(ctx,top){ctx.beginPath();if(top)ctx.rect(0,0,W,cy);else ctx.rect(0,cy,W,H-cy);ctx.clip()}
 
-var still=false;
-var visible=true;
-if('IntersectionObserver' in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible&&!still)requestAnimationFrame(frame)}).observe(c)}
+var visible=true,frameId=null;
+function syncAnimation(){
+  if(visible&&!document.hidden){
+    if(frameId===null)frameId=requestAnimationFrame(frame);
+  }else if(frameId!==null){
+    cancelAnimationFrame(frameId);frameId=null;
+  }
+}
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(entries){
+    // A callback can contain several observations; use the newest for this canvas.
+    var latest=null;
+    entries.forEach(function(entry){
+      if(entry.target===c&&(!latest||entry.time>=latest.time))latest=entry;
+    });
+    if(latest){visible=latest.isIntersecting;syncAnimation();}
+  }).observe(c);
+}
+document.addEventListener('visibilitychange',syncAnimation);
 
 function frame(ts){
+  frameId=null;
+  if(!visible||document.hidden)return;
   x.globalCompositeOperation='source-over';x.globalAlpha=1;x.drawImage(bg,0,0);
   for(var i=0;i<stars.length;i++){var s=stars[i],tw=.35+.65*Math.abs(Math.sin(ts/1400+s[3]));x.fillStyle='rgba(205,220,255,'+tw*(.4+.6*s[4])+')';x.beginPath();x.arc(s[0],s[1],s[2],0,6.283);x.fill()}
   x.globalCompositeOperation='lighter';
@@ -71,7 +89,7 @@ function frame(ts){
   sx.clearRect(0,0,W,H);sx.save();half(sx,false);sx.globalCompositeOperation='lighter';drawDisk(sx,ts,tilt,1.15);sx.restore();beaming(sx);
   x.globalCompositeOperation='lighter';x.drawImage(scratch,0,0);
   x.globalCompositeOperation='source-over';
-  if(!still&&visible)requestAnimationFrame(frame);
+  syncAnimation();
 }
-requestAnimationFrame(frame);
+syncAnimation();
 })();
