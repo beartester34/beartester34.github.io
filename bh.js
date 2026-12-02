@@ -21,7 +21,7 @@ function diskTex(r0,r1){
     var segs=120,ph=rnd()*6.28,ph2=rnd()*6.28,n1=2+Math.floor(rnd()*5),n2=7+Math.floor(rnd()*9);
     for(var s=0;s<segs;s++){
       var a0=s/segs*6.283,a1=a0+6.283/segs*1.05;
-      var nz=.45+.35*Math.sin(n1*a0+ph)+.2*Math.sin(n2*a0+ph2);
+      var nz=.25+.55*Math.pow(.5+.5*Math.sin(n1*a0+ph),3)+.35*Math.pow(.5+.5*Math.sin(n2*a0+ph2),4);
       t.strokeStyle='rgba('+cr+','+cg+','+cb+','+Math.max(0,base*nz)+')';
       t.lineWidth=(r1-r0)*sc/260*2.4;t.beginPath();t.arc(0,0,r,a0,a1);t.stroke();
     }
@@ -33,7 +33,7 @@ var scratch=mk(W,H),sx=scratch.getContext('2d');
 
 function drawDisk(ctx,ts,yScale,alpha){
   layers.forEach(function(L){
-    ctx.save();ctx.translate(cx,cy);ctx.scale(1,yScale);ctx.rotate(ts*L.sp*0.06);
+    ctx.save();ctx.translate(cx,cy);ctx.scale(1,yScale);ctx.rotate(ts*L.sp*0.22);
     ctx.globalAlpha=alpha;ctx.drawImage(L.tex,-DR,-DR,DR*2,DR*2);ctx.restore();
   });
 }
@@ -44,7 +44,7 @@ function beaming(ctx){
 }
 function half(ctx,top){ctx.beginPath();if(top)ctx.rect(0,0,W,cy);else ctx.rect(0,cy,W,H-cy);ctx.clip()}
 
-var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var still=false;
 var visible=true;
 if('IntersectionObserver' in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible&&!still)requestAnimationFrame(frame)}).observe(c)}
 
@@ -57,7 +57,7 @@ function frame(ts){
   sx.clearRect(0,0,W,H);sx.save();half(sx,true);sx.globalCompositeOperation='lighter';drawDisk(sx,ts,tilt,1);sx.restore();beaming(sx);
   x.drawImage(scratch,0,0);
   sx.clearRect(0,0,W,H);sx.save();sx.globalCompositeOperation='lighter';
-  layers.forEach(function(L,i){sx.save();sx.translate(cx,cy);sx.rotate(ts*L.sp*0.06);var s=(R*1.02+i*R*.16)/(R*1.35);s=Math.max(s,.62);sx.globalAlpha=[.85,.45,.18][i];sx.drawImage(L.tex,-DR*s*.55,-DR*s*.55,DR*s*1.1,DR*s*1.1);sx.restore()});
+  layers.forEach(function(L,i){sx.save();sx.translate(cx,cy);sx.rotate(ts*L.sp*0.22);var s=(R*1.02+i*R*.16)/(R*1.35);s=Math.max(s,.62);sx.globalAlpha=[.85,.45,.18][i];sx.drawImage(L.tex,-DR*s*.55,-DR*s*.55,DR*s*1.1,DR*s*1.1);sx.restore()});
   sx.restore();beaming(sx);
   sx.globalCompositeOperation='destination-in';var rg=sx.createRadialGradient(cx,cy,R*1.0,cx,cy,R*1.9);rg.addColorStop(0,'rgba(0,0,0,1)');rg.addColorStop(.5,'rgba(0,0,0,.6)');rg.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=rg;sx.fillRect(0,0,W,H);sx.globalCompositeOperation='source-over';
   x.drawImage(scratch,0,0);
