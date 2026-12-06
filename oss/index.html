@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunny's open source</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, first person, a builder showing what he worked on and why
+   IDEA: a wall of the projects I've worked in, then a few short stories
+   PICTURE: project tiles sized by how much I contributed, merged ones marked
+   COLOUR and TYPE: white ground, near-black ink, one blue accent; Inter Tight + Inter
+   LAYOUT: intro + wall, stories, small numbers, footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#14161a,#eef0f3);--mute:light-dark(#5c636e,#a2a9b4);--line:light-dark(#e6e8ec,#262a31);--tile:light-dark(#f4f6f9,#171a20);--acc:light-dark(#2557d6,#7ea2ff);--merged:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px);max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:18px}
+p{max-width:66ch;margin:0 0 14px}
+a{color:var(--acc);text-underline-offset:3px}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.top h1{font-size:clamp(38px,5vw,54px);margin:6px 0 18px}
+.hi{font-weight:600;color:var(--mute);margin:0}
+.wall{display:flex;flex-wrap:wrap;gap:8px}
+.t{display:flex;align-items:baseline;gap:8px;background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-weight:600;transition:transform .15s}
+.t:hover{transform:translateY(-2px);border-color:var(--acc)}
+.t small{font-weight:500;color:var(--mute);font-size:13px}
+.t.big{font-size:20px;padding:14px 18px}
+.t.mid{font-size:17px}
+.t.sm{font-size:15px}
+.t .dot{width:8px;height:8px;border-radius:50%;background:var(--merged);align-self:center}
+.cap{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band top">
+  <div>
+    <p class="hi">Hi, I'm Sunny</p>
+    <h1>Open source</h1>
+    <p>I spend a lot of my time inside other people's codebases, mostly the tools that test and grade AI models. When I find something that isn't working the way it should, I write it up, fix it and send the fix back.</p>
+    <p class="mute">It's how I'm learning LLM evaluation properly: you understand a judge best by finding the places where it gets it wrong.</p>
+  </div>
+  <div>
+    <div class="wall" id="wall"></div>
+    <p class="cap"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--merged);margin-right:6px"></span>has a merged PR · bigger tile = more contributions</p>
+  </div>
+</section>
+
+<style>
+.stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.s{border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.s h3{font-size:21px;margin-bottom:4px}
+.s .p{font-size:14px;color:var(--mute);margin-bottom:10px}
+.s p{font-size:16px}
+.s .st{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;display:inline-block;margin-bottom:10px}
+.st.m{background:light-dark(#e3f4ea,#173226);color:var(--merged)}
+.st.o{background:light-dark(#e8eefc,#1a2442);color:var(--acc)}
+@media(max-width:760px){.stories{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <h2>A few I'm proud of</h2>
+  <div class="stories">
+    <article class="s">
+      <span class="st m">Merged</span>
+      <h3>Inspect</h3>
+      <div class="p">UK AI Security Institute</div>
+      <p>With custom grading instructions, a model answering "Cannot determine" was being scored as correct. A small parsing fix, but it means the score now says what it should. My first merge into a government AI-safety tool.</p>
+      <a href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/6834">PR #6834</a>
+    </article>
+    <article class="s">
+      <span class="st m">4 merged</span>
+      <h3>TruLens</h3>
+      <div class="p">Snowflake</div>
+      <p>The project I've spent the most time in. Merged fixes so the agreement score is read on the right scale, few-shot examples stay in the prompt, and a short answer like "1969." isn't thrown away as a list number.</p>
+      <a href="https://github.com/truera/trulens/pulls?q=is%3Apr+author%3Abeartester34">My TruLens PRs</a>
+    </article>
+    <article class="s">
+      <span class="st m">Merged</span>
+      <h3>Opik and deepeval</h3>
+      <div class="p">Comet · Confident AI</div>
+      <p>In Opik, GEval now accepts the wrapped JSON some models return, and streamed Azure OpenAI calls keep their model and id. In deepeval, metrics find the user's task even when the assistant speaks first. The deepeval maintainer was kind enough to say thanks.</p>
+      <a href="https://github.com/comet-ml/opik/pull/9777">Opik #9777</a> · <a href="https://github.com/comet-ml/opik/pull/9890">#9890</a> · <a href="https://github.com/confident-ai/deepeval/pull/3825">deepeval #3825</a>
+    </article>
+    <article class="s">
+      <span class="st o">In review</span>
+      <h3>Freedom of the Press Foundation</h3>
+      <div class="p">Dangerzone · SecureDrop Workstation</div>
+      <p>These ones are personal. I like what the foundation stands for; it reminds me of Ensei Tankado from Digital Fortress. So I spend time making their tools for journalists a little more reliable.</p>
+      <a href="https://github.com/freedomofpress/dangerzone/pull/1628">Dangerzone #1628</a> · <a href="https://github.com/freedomofpress/securedrop-workstation/pull/2033">SecureDrop #2033</a>
+    </article>
+    <article class="s">
+      <span class="st o">In review</span>
+      <h3>nginx</h3>
+      <div class="p">The web server behind a large part of the internet</div>
+      <p>A patch so HTTP/3 rejects header fields with an empty name, plus a test for it in nginx-tests.</p>
+      <a href="https://github.com/nginx/nginx/pull/2090">nginx #2090</a> · <a href="https://github.com/nginx/nginx-tests/pull/215">tests #215</a>
+    </article>
+    <article class="s">
+      <span class="st o">Under discussion</span>
+      <h3>pip</h3>
+      <div class="p">The Python package installer</div>
+      <p>When the same package is listed on more than one line with <code>--hash</code>, pip checks the file inconsistently: swap the order of two lines and the result changes. I showed it with a small offline script on three pip versions, and it's now open on the pip tracker for the maintainers to decide which behaviour pip should have.</p>
+      <a href="https://github.com/pypa/pip/issues/14486">pip #14486</a>
+    </article>
+    <article class="s">
+      <span class="st o">In review</span>
+      <h3>Agents and MCP</h3>
+      <div class="p">Google ADK · CrewAI · LiteLLM · Arcade · Neo4j · CrowdStrike</div>
+      <p>Small correctness fixes in the frameworks people build agents with: how tool arguments, nulls, rate limits and read-only modes get handled.</p>
+      <a href="https://github.com/google/adk-python/pull/8538">Google ADK #8538</a>
+    </article>
+  </div>
+</section>
+
+<style>
+.how{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.n{background:var(--tile);border-radius:14px;padding:14px}
+.n b{display:block;font:700 clamp(28px,3.4vw,38px)/1 "Inter Tight",sans-serif}
+.n span{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band how">
+  <div>
+    <h2>So far</h2>
+    <p>I also report security issues privately to maintainers when I find them, which has earned me my first CVE.</p>
+  </div>
+  <div>
+    <div class="nums">
+      <div class="n"><b>68</b><span>pull requests</span></div>
+      <div class="n"><b>8</b><span>merged</span></div>
+      <div class="n"><b>32</b><span>projects</span></div>
+    </div>
+    <p class="mute" style="font-size:14px;margin-top:12px">Since November 2026, as of 6 December. <a href="https://github.com/search?q=author%3Abeartester34+is%3Apr&type=pullrequests">See every PR on GitHub</a>.</p>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line)}
+footer .band{display:flex;gap:22px;flex-wrap:wrap;padding-block:26px;font-weight:500}
+</style>
+<footer><div class="band">
+  <a href="https://github.com/beartester34">GitHub</a>
+  <a href="https://beartester34.github.io">About me</a>
+</div></footer>
+
+<script>
+{
+// [name, repo path for the PR list link, PR count, merged?]
+const W=[
+["TruLens","truera/trulens",14,1],["Ragas","vibrantlabsai/ragas",5,0],["promptfoo","promptfoo/promptfoo",4,0],
+["UK AISI Inspect","UKGovernmentBEIS/inspect_ai",1,1],["control-arena","UKGovernmentBEIS/control-arena",3,0],["EvalScope","modelscope/evalscope",3,0],
+["Opik","comet-ml/opik",2,1],["deepeval","confident-ai/deepeval",2,1],["W&B Weave","wandb/weave",2,0],["OSWorld","xlang-ai/OSWorld",2,0],
+["CrewAI","crewAIInc/crewAI",2,0],["Arcade MCP","ArcadeAI/arcade-mcp",2,0],["nginx","nginx/nginx",2,0],["bunny.net","BunnyWay/terraform-provider-bunnynet",3,0],
+["Google ADK","google/adk-python",1,0],["LiteLLM","BerriAI/litellm",1,0],["Dangerzone","freedomofpress/dangerzone",1,0],["SecureDrop","freedomofpress/securedrop-workstation",1,0],
+["lighteval","huggingface/lighteval",1,0],["lm-eval-harness","EleutherAI/lm-evaluation-harness",1,0],["openevals","langchain-ai/openevals",1,0],["autoevals","braintrustdata/autoevals",1,0],
+["Evidently","evidentlyai/evidently",1,0],["Giskard","Giskard-AI/giskard-oss",1,0],["Haystack","deepset-ai/haystack",1,0],["Neo4j MCP","neo4j-contrib/mcp-neo4j",1,0],
+["falcon-mcp","CrowdStrike/falcon-mcp",1,0],["Snowpark","snowflakedb/snowpark-python",1,0],["sbi","sbi-dev/sbi",1,0],["Cloudflare","cloudflare/.github",1,0]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const size=n=>n>=6?"big":n>=2?"mid":"sm";
+document.getElementById("wall").innerHTML=W.map(([n,r,c,m])=>`<a class="t ${size(c)}" href="https://github.com/${r}/pulls?q=is%3Apr+author%3Abeartester34">${m?'<i class="dot"></i>':''}${esc(n)}${c>1?`<small>${c}</small>`:''}</a>`).join("");
+}
+</script>
+</body>
+</html>
