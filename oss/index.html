@@ -71,6 +71,13 @@ a{color:var(--acc);text-underline-offset:3px}
   <div class="stories">
     <article class="s">
       <span class="st m">Merged</span>
+      <h3>NASA F´ (F Prime)</h3>
+      <div class="p">NASA JPL's flight software framework</div>
+      <p>In the CFDP file-transfer code, a cancel sent at the end of a Class 2 transfer was never answered, so the other side was left waiting. I fixed it so a cancel EOF now gets its FIN reply, with tests. My code is now in NASA's flight software framework.</p>
+      <a href="https://github.com/nasa/fprime/pull/6477">PR #6477</a>
+    </article>
+    <article class="s">
+      <span class="st m">Merged</span>
       <h3>Inspect</h3>
       <div class="p">UK AI Security Institute</div>
       <p>With custom grading instructions, a model answering "Cannot determine" was being scored as correct. A small parsing fix, but it means the score now says what it should. My first merge into a government AI-safety tool.</p>
@@ -81,7 +88,7 @@ a{color:var(--acc);text-underline-offset:3px}
       <h3>TruLens</h3>
       <div class="p">Snowflake</div>
       <p>The project I've spent the most time in. Merged fixes so the agreement score is read on the right scale, few-shot examples stay in the prompt, and a short answer like "1969." isn't thrown away as a list number.</p>
-      <a href="https://github.com/truera/trulens/pulls?q=is%3Apr+author%3Abeartester34">My TruLens PRs</a>
+      <a href="https://github.com/truera/trulens/pull/3105">#3105</a> · <a href="https://github.com/truera/trulens/pull/3111">#3111</a> · <a href="https://github.com/truera/trulens/pull/3114">#3114</a> · <a href="https://github.com/truera/trulens/pull/3121">#3121</a>
     </article>
     <article class="s">
       <span class="st m">Merged</span>
@@ -143,11 +150,11 @@ a{color:var(--acc);text-underline-offset:3px}
   </div>
   <div>
     <div class="nums">
-      <div class="n"><b>68</b><span>pull requests</span></div>
-      <div class="n"><b>8</b><span>merged</span></div>
-      <div class="n"><b>32</b><span>projects</span></div>
+      <div class="n"><b>76</b><span>pull requests</span></div>
+      <div class="n"><b>9</b><span>merged</span></div>
+      <div class="n"><b>42</b><span>projects</span></div>
     </div>
-    <p class="mute" style="font-size:14px;margin-top:12px">Since November 2026, as of 6 December. <a href="https://github.com/search?q=author%3Abeartester34+is%3Apr&type=pullrequests">See every PR on GitHub</a>.</p>
+    <p class="mute" style="font-size:14px;margin-top:12px">Since November 2026, as of 8 December. <a href="https://github.com/search?q=author%3Abeartester34+is%3Apr&type=pullrequests">See every PR on GitHub</a>.</p>
   </div>
 </section>
 
@@ -164,7 +171,7 @@ footer .band{display:flex;gap:22px;flex-wrap:wrap;padding-block:26px;font-weight
 {
 // [name, repo path for the PR list link, PR count, merged?]
 const W=[
-["TruLens","truera/trulens",14,1],["Ragas","vibrantlabsai/ragas",5,0],["promptfoo","promptfoo/promptfoo",4,0],
+["NASA F´","nasa/fprime",1,1],["TruLens","truera/trulens",14,1],["Ragas","vibrantlabsai/ragas",5,0],["promptfoo","promptfoo/promptfoo",4,0],
 ["UK AISI Inspect","UKGovernmentBEIS/inspect_ai",1,1],["control-arena","UKGovernmentBEIS/control-arena",3,0],["EvalScope","modelscope/evalscope",3,0],
 ["Opik","comet-ml/opik",2,1],["deepeval","confident-ai/deepeval",2,1],["W&B Weave","wandb/weave",2,0],["OSWorld","xlang-ai/OSWorld",2,0],
 ["CrewAI","crewAIInc/crewAI",2,0],["Arcade MCP","ArcadeAI/arcade-mcp",2,0],["nginx","nginx/nginx",2,0],["bunny.net","BunnyWay/terraform-provider-bunnynet",3,0],
