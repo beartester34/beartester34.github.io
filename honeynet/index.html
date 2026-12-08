@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bear Builds Honeynet: 372 days of honeypot traffic (open dataset)</title>
+<meta name="description" content="Open dataset: 9.79 million deduplicated honeypot events from 58,270 source IPs, 22 Nov 2025 to 28 Nov 2026, including requests to decoy AI and developer tools (Ollama, Open WebUI, MCP, Flowise, n8n). CC BY 4.0.">
+<link rel="canonical" href="https://beartester34.github.io/honeynet/">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org/",
+ "@type": "Dataset",
+ "@id": "https://doi.org/10.5281/zenodo.24705488",
+ "name": "Bear Builds Honeynet: 372 days of honeypot traffic, including AI and developer-tool traps",
+ "alternateName": "bearbuilds-honeynet",
+ "description": "9,793,688 deduplicated events from 58,270 source IPs, recorded by one decoy VPS from 22 Nov 2025 to 28 Nov 2026 (UTC). The traps covered SSH, MySQL, VPN logins and web panels. For the last four weeks they also emulated AI and developer tools (Ollama, Open WebUI, an MCP server, Flowise, n8n, the Docker and Kubernetes APIs, Elasticsearch, Jenkins, Grafana, GitLab), which received 68,145 requests. Files: 13 monthly JSON Lines files (events-YYYY-MM.jsonl.gz) hold every event. 11 per-trap files (ai-trap-<trap>.jsonl.gz) repeat the AI and developer-tool events and overlap the monthly files, so count from the monthly files only. The small-files zip has IP feeds, credential wordlists, IOC hashes, statistics and a manifest with SHA-256 checksums. Parquet copies are on Hugging Face. Operator details were removed, and embedded executables, private keys and credential-like strings were replaced with SHA-256 hash tokens. The full sanitisation write-up is at https://github.com/beartester34/bearbuilds-honeynet/blob/main/docs/SANITISATION.md. All attacker-supplied content (commands, URLs, prompts, passwords) is hostile. Don't run it or open the URLs. Limits: one server and one IP; not every request is an attack; IPs aren't people; the region field is a sensor label, not geolocation.",
+ "url": "https://beartester34.github.io/honeynet/",
+ "identifier": [
+  "https://doi.org/10.5281/zenodo.24705488",
+  "https://doi.org/10.5281/zenodo.24705487"
+ ],
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.24705488",
+  "https://doi.org/10.5281/zenodo.24705487",
+  "https://zenodo.org/records/24705488",
+  "https://zenodo.org/records/24705487",
+  "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet"
+ ],
+ "version": "1.0.0",
+ "datePublished": "2026-12-01",
+ "temporalCoverage": "2025-11-22/2026-11-28",
+ "keywords": [
+  "honeypot",
+  "cybersecurity",
+  "threat intelligence",
+  "SSH brute force",
+  "credential stuffing",
+  "AI security",
+  "LLM security",
+  "MCP",
+  "Ollama",
+  "open data"
+ ],
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "isAccessibleForFree": true,
+ "creator": {
+  "@type": "Person",
+  "name": "Sunny Raghvendra Singh",
+  "url": "https://beartester34.github.io/",
+  "sameAs": "https://orcid.org/0009-0000-2794-9388"
+ },
+ "citation": "Singh, S. R. (2026). Bear Builds Honeynet: 372 days of honeypot traffic, including AI and developer-tool traps (v1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24705488",
+ "includedInDataCatalog": {
+  "@type": "DataCatalog",
+  "name": "Zenodo",
+  "url": "https://zenodo.org/"
+ },
+ "distribution": [
+  {
+   "@type": "DataDownload",
+   "name": "Small files: IP feeds, credential wordlists, IOC hashes, statistics, manifest",
+   "encodingFormat": "application/zip",
+   "contentSize": "6321634 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/bearbuilds-honeynet-v1.0.0-small-files.zip?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Monthly events 2025-11 (JSON Lines, gzip)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "3004942 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/events-2025-11.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Monthly events 2025-12 (JSON Lines, gzip)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "13055481 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/events-2025-12.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Monthly events 2026-01 (JSON Lines, gzip)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "13853667 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/events-2026-01.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Monthly events 2026-02 (JSON Lines, gzip)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "8212624 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/events-2026-02.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Monthly events 2026-03 (JSON Lines, gzip)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "22566389 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/events-2026-03.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Monthly events 2026-04 (JSON Lines, gzip)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "30312882 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/events-2026-04.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Monthly events 2026-05 (JSON Lines, gzip)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "29128479 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/events-2026-05.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Monthly events 2026-06 (JSON Lines, gzip)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "13833471 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/events-2026-06.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Monthly events 2026-07 (JSON Lines, gzip)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "36120023 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/events-2026-07.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Monthly events 2026-08 (JSON Lines, gzip)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "79916828 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/events-2026-08.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Monthly events 2026-09 (JSON Lines, gzip)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "77538238 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/events-2026-09.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Monthly events 2026-10 (JSON Lines, gzip)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "90390145 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/events-2026-10.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Monthly events 2026-11 (JSON Lines, gzip)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "465662538 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/events-2026-11.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Per-trap file, overlaps monthly files: Docker API (ai-trap-dockerapi.jsonl.gz)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "1079978 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/ai-trap-dockerapi.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Per-trap file, overlaps monthly files: Elasticsearch (ai-trap-elasticsearch.jsonl.gz)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "1169622 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/ai-trap-elasticsearch.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Per-trap file, overlaps monthly files: Flowise (ai-trap-flowise.jsonl.gz)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "148360 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/ai-trap-flowise.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Per-trap file, overlaps monthly files: GitLab (ai-trap-gitlab.jsonl.gz)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "844327 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/ai-trap-gitlab.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Per-trap file, overlaps monthly files: Grafana (ai-trap-grafana.jsonl.gz)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "556749 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/ai-trap-grafana.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Per-trap file, overlaps monthly files: Jenkins (ai-trap-jenkins.jsonl.gz)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "741528 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/ai-trap-jenkins.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Per-trap file, overlaps monthly files: Kubernetes API (ai-trap-k8s.jsonl.gz)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "2660552 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/ai-trap-k8s.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Per-trap file, overlaps monthly files: MCP server (ai-trap-mcp.jsonl.gz)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "38427 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/ai-trap-mcp.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Per-trap file, overlaps monthly files: n8n (ai-trap-n8n.jsonl.gz)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "201558 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/ai-trap-n8n.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Per-trap file, overlaps monthly files: Ollama (ai-trap-ollama.jsonl.gz)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "1379400 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/ai-trap-ollama.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Per-trap file, overlaps monthly files: Open WebUI (ai-trap-openwebui.jsonl.gz)",
+   "encodingFormat": "application/gzip",
+   "contentSize": "1491837 bytes",
+   "contentUrl": "https://zenodo.org/records/24705488/files/ai-trap-openwebui.jsonl.gz?download=1"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet per-trap, overlaps monthly events: Docker API",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/ai-traps/dockerapi.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet per-trap, overlaps monthly events: Elasticsearch",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/ai-traps/elasticsearch.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet per-trap, overlaps monthly events: Flowise",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/ai-traps/flowise.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet per-trap, overlaps monthly events: GitLab",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/ai-traps/gitlab.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet per-trap, overlaps monthly events: Grafana",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/ai-traps/grafana.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet per-trap, overlaps monthly events: Jenkins",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/ai-traps/jenkins.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet per-trap, overlaps monthly events: Kubernetes API",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/ai-traps/k8s.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet per-trap, overlaps monthly events: MCP server",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/ai-traps/mcp.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet per-trap, overlaps monthly events: n8n",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/ai-traps/n8n.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet per-trap, overlaps monthly events: Ollama",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/ai-traps/ollama.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet per-trap, overlaps monthly events: Open WebUI",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/ai-traps/openwebui.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet events 2025-11",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/events/2025-11.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet events 2025-12",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/events/2025-12.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet events 2026-01",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/events/2026-01.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet events 2026-02",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/events/2026-02.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet events 2026-03",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/events/2026-03.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet events 2026-04",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/events/2026-04.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet events 2026-05",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/events/2026-05.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet events 2026-06",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/events/2026-06.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet events 2026-07",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/events/2026-07.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet events 2026-08",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/events/2026-08.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet events 2026-09",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/events/2026-09.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet events 2026-10",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/events/2026-10.parquet"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "Parquet events 2026-11",
+   "encodingFormat": "application/vnd.apache.parquet",
+   "contentUrl": "https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet/resolve/main/parquet/events/2026-11.parquet"
+  }
+ ]
+}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#14161a,#eef0f3);--mute:light-dark(#5c636e,#a2a9b4);--line:light-dark(#e6e8ec,#262a31);--tile:light-dark(#f4f6f9,#171a20);--acc:light-dark(#2557d6,#7ea2ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:900px;margin:0 auto}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,48px);margin:6px 0 18px}
+h2{font-size:clamp(22px,3vw,28px);margin:36px 0 12px}
+p,li{max-width:68ch}
+a{color:var(--acc);text-underline-offset:3px}
+.mute{color:var(--mute)}
+.nums{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.n{background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.n b{display:block;font:700 24px "Inter Tight",Inter,sans-serif}
+.n span{font-size:14px;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}
+.btns a{border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:600}
+.btns a:hover{border-color:var(--acc)}
+pre{background:var(--tile);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:14px;line-height:1.5}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:14px}
+</style>
+</head>
+<body>
+<main class="band">
+<p class="mute"><a href="/">Sunny</a> / open data</p>
+<h1>Bear Builds Honeynet: 372 days of honeypot traffic, including AI and developer-tool traps</h1>
+<p>I ran one decoy VPS, on one IP, from 22 Nov 2025 to 28 Nov 2026 (UTC) and recorded the traffic that reached it. The traps covered SSH, MySQL, VPN logins and web panels. For the last four weeks they also emulated AI and developer tools (Ollama, Open WebUI, an MCP server, Flowise, n8n, the Docker and Kubernetes APIs, Elasticsearch, Jenkins, Grafana, GitLab).</p>
+
+<div class="nums">
+  <div class="n"><b>9,793,688</b><span>deduplicated events</span></div>
+  <div class="n"><b>58,270</b><span>source IPs</span></div>
+  <div class="n"><b>372 days</b><span>22 Nov 2025 to 28 Nov 2026 (UTC)</span></div>
+  <div class="n"><b>68,145</b><span>requests to AI and dev-tool traps</span></div>
+</div>
+
+<div class="btns">
+  <a href="https://doi.org/10.5281/zenodo.24705488">Zenodo (DOI)</a>
+  <a href="https://huggingface.co/datasets/firstlightdog/bearbuilds-honeynet">Hugging Face (Parquet)</a>
+  <a href="https://github.com/beartester34/bearbuilds-honeynet">GitHub (schema and docs)</a>
+</div>
+
+<h2>What's in it</h2>
+<ul>
+  <li>13 monthly JSON Lines files with every event. Count from these.</li>
+  <li>11 per-trap files for the AI and developer-tool traps: Ollama, Open WebUI, MCP, Flowise, n8n, Docker API, Kubernetes API, Elasticsearch, Jenkins, Grafana, GitLab. They repeat events from the monthly files, so don't add them to the totals.</li>
+  <li>A small-files zip with IP feeds, credential wordlists, IOC hashes, statistics and a manifest with SHA-256 checksums.</li>
+  <li>Parquet copies on Hugging Face, one file per month and one file per trap.</li>
+</ul>
+<p>Operator details were removed, and embedded executables, private keys and credential-like strings were replaced with SHA-256 hash tokens. The <a href="https://github.com/beartester34/bearbuilds-honeynet/blob/main/docs/SANITISATION.md">sanitisation write-up</a> is in the GitHub repo.</p>
+<p>All attacker-supplied content (commands, URLs, prompts, passwords) is hostile. Don't run it or open the URLs.</p>
+<p>Limits: one server and one IP; not every request is an attack; IPs aren't people; the region field is a sensor label, not geolocation.</p>
+
+<h2>Load it</h2>
+<pre>from datasets import load_dataset
+events = load_dataset("firstlightdog/bearbuilds-honeynet", "events")
+traps  = load_dataset("firstlightdog/bearbuilds-honeynet", "ai_traps")</pre>
+<p class="mute">The schema and more examples are in the <a href="https://github.com/beartester34/bearbuilds-honeynet">GitHub repo</a>.</p>
+
+<h2>Cite it</h2>
+<pre>Singh, S. R. (2026). Bear Builds Honeynet: 372 days of honeypot traffic,
+including AI and developer-tool traps (v1.0.0) [Data set]. Zenodo.
+https://doi.org/10.5281/zenodo.24705488</pre>
+<p>Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. If you use it in a paper or a post, I'd love to hear about it.</p>
+
+<footer class="mute">Made by <a href="/">Sunny Raghvendra Singh</a> · <a href="https://orcid.org/0009-0000-2794-9388">ORCID</a> · <a href="/oss/">Open source</a></footer>
+</main>
+</body>
+</html>
