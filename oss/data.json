@@ -1,0 +1,216 @@
+{
+  "since": "November 2026",
+  "as_of": "16 December",
+  "counts": {
+    "pull_requests": 94,
+    "merged": 30,
+    "projects": 67,
+    "issues": 82
+  },
+  "wall": [
+    {
+      "name": "NASA F´",
+      "repo": "nasa/fprime",
+      "count": 1,
+      "merged": true
+    },
+    {
+      "name": "NSA Ghidra",
+      "repo": "NationalSecurityAgency/ghidra",
+      "count": 5,
+      "merged": true
+    },
+    {
+      "name": "Apache Struts",
+      "repo": "apache/struts",
+      "count": 1,
+      "merged": true
+    },
+    {
+      "name": "TruLens",
+      "repo": "truera/trulens",
+      "count": 14,
+      "merged": true
+    },
+    {
+      "name": "Ragas",
+      "repo": "vibrantlabsai/ragas",
+      "count": 5,
+      "merged": false
+    },
+    {
+      "name": "promptfoo",
+      "repo": "promptfoo/promptfoo",
+      "count": 4,
+      "merged": true
+    },
+    {
+      "name": "UK AISI Inspect",
+      "repo": "UKGovernmentBEIS/inspect_ai",
+      "count": 2,
+      "merged": true
+    },
+    {
+      "name": "control-arena",
+      "repo": "UKGovernmentBEIS/control-arena",
+      "count": 3,
+      "merged": false
+    },
+    {
+      "name": "EvalScope",
+      "repo": "modelscope/evalscope",
+      "count": 3,
+      "merged": true
+    },
+    {
+      "name": "Opik",
+      "repo": "comet-ml/opik",
+      "count": 2,
+      "merged": true
+    },
+    {
+      "name": "deepeval",
+      "repo": "confident-ai/deepeval",
+      "count": 2,
+      "merged": true
+    },
+    {
+      "name": "W&B Weave",
+      "repo": "wandb/weave",
+      "count": 2,
+      "merged": false
+    },
+    {
+      "name": "OSWorld",
+      "repo": "xlang-ai/OSWorld",
+      "count": 2,
+      "merged": true
+    },
+    {
+      "name": "CrewAI",
+      "repo": "crewAIInc/crewAI",
+      "count": 2,
+      "merged": false
+    },
+    {
+      "name": "Arcade MCP",
+      "repo": "ArcadeAI/arcade-mcp",
+      "count": 2,
+      "merged": false
+    },
+    {
+      "name": "nginx",
+      "repo": "nginx/nginx",
+      "count": 2,
+      "merged": false
+    },
+    {
+      "name": "bunny.net",
+      "repo": "BunnyWay/terraform-provider-bunnynet",
+      "count": 3,
+      "merged": true
+    },
+    {
+      "name": "Google ADK",
+      "repo": "google/adk-python",
+      "count": 1,
+      "merged": false
+    },
+    {
+      "name": "LiteLLM",
+      "repo": "BerriAI/litellm",
+      "count": 1,
+      "merged": false
+    },
+    {
+      "name": "Dangerzone",
+      "repo": "freedomofpress/dangerzone",
+      "count": 1,
+      "merged": false
+    },
+    {
+      "name": "SecureDrop",
+      "repo": "freedomofpress/securedrop-workstation",
+      "count": 1,
+      "merged": true
+    },
+    {
+      "name": "lighteval",
+      "repo": "huggingface/lighteval",
+      "count": 1,
+      "merged": false
+    },
+    {
+      "name": "lm-eval-harness",
+      "repo": "EleutherAI/lm-evaluation-harness",
+      "count": 1,
+      "merged": false
+    },
+    {
+      "name": "openevals",
+      "repo": "langchain-ai/openevals",
+      "count": 1,
+      "merged": false
+    },
+    {
+      "name": "autoevals",
+      "repo": "braintrustdata/autoevals",
+      "count": 1,
+      "merged": false
+    },
+    {
+      "name": "Evidently",
+      "repo": "evidentlyai/evidently",
+      "count": 1,
+      "merged": false
+    },
+    {
+      "name": "Giskard",
+      "repo": "Giskard-AI/giskard-oss",
+      "count": 1,
+      "merged": false
+    },
+    {
+      "name": "Haystack",
+      "repo": "deepset-ai/haystack",
+      "count": 1,
+      "merged": false
+    },
+    {
+      "name": "Neo4j MCP",
+      "repo": "neo4j-contrib/mcp-neo4j",
+      "count": 1,
+      "merged": false
+    },
+    {
+      "name": "falcon-mcp",
+      "repo": "CrowdStrike/falcon-mcp",
+      "count": 1,
+      "merged": false
+    },
+    {
+      "name": "Snowpark",
+      "repo": "snowflakedb/snowpark-python",
+      "count": 1,
+      "merged": false
+    },
+    {
+      "name": "sbi",
+      "repo": "sbi-dev/sbi",
+      "count": 1,
+      "merged": true
+    },
+    {
+      "name": "Cloudflare",
+      "repo": "cloudflare/.github",
+      "count": 1,
+      "merged": false
+    },
+    {
+      "name": "OWASP legacy2mcp",
+      "repo": "OWASP/legacy2mcp",
+      "count": 1,
+      "merged": true
+    }
+  ]
+}
