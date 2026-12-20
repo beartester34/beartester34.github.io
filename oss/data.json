@@ -3,7 +3,7 @@
   "as_of": "20 December",
   "counts": {
     "pull_requests": 96,
-    "merged": 31,
+    "merged": 32,
     "projects": 75,
     "issues": 91
   },
@@ -168,7 +168,7 @@
       "name": "Giskard",
       "repo": "Giskard-AI/giskard-oss",
       "count": 1,
-      "merged": false
+      "merged": true
     },
     {
       "name": "Haystack",
