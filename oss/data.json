@@ -1,11 +1,11 @@
 {
   "since": "November 2026",
-  "as_of": "20 December",
+  "as_of": "21 December",
   "counts": {
     "pull_requests": 97,
     "merged": 32,
-    "projects": 84,
-    "issues": 101
+    "projects": 87,
+    "issues": 104
   },
   "wall": [
     {
